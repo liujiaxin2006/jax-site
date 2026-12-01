@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="explore">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060606">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 28'%3E%3Crect width='40' height='28' rx='4' fill='%23060606'/%3E%3Cpath d='M4 24 13 12l4 4L27 4l9 20H4Z' fill='none' stroke='%23f2f0ea' stroke-width='2.2'/%3E%3Ccircle cx='27' cy='4' r='2.8' fill='%23ff5b1f'/%3E%3C/svg%3E">
+  <title>刘佳鑫 · Jax — Play positive-sum games.</title>
+  <meta name="description" content="刘佳鑫（Jax），专注 AI 产品运营与 GTM。独立上线 3 款 Web 工具、开源 jax-handdraw-video Skill、成都 Game Jam《塞壬之环》第 5 名。">
+  <link rel="canonical" href="https://jaxliu.de5.net/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jaxliu.de5.net/">
+  <meta property="og:title" content="刘佳鑫 · Jax — Play positive-sum games.">
+  <meta property="og:description" content="我会用 AI 把想法做成产品，也会用内容把它送到用户手里——独立上线 3 款工具，零预算冷启动 150+ 用户，单条内容 1.3w+ 播放。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const m = new URLSearchParams(location.search).get('mode') || localStorage.getItem('jax-mode');
+      if (m === 'quick' || m === 'explore') document.documentElement.dataset.mode = m;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#metrics">跳到核心数据</a>
+  <div class="scroll-bar" aria-hidden="true"></div>
+  <div class="curtain" aria-hidden="true"><span>Play positive-sum games.</span></div>
+
+  <!-- Personalized ABM Banner (?for=TeamName) -->
+  <div class="for-banner" hidden>
+    <span>👋 Hi <b class="for-name">团队</b> 的伙伴：这是刘佳鑫（Jax）为贵团队准备的交互履历。</span>
+    <button type="button" data-open-contact>直接打开联系卡片 →</button>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-head">
+    <div class="head-inner">
+      <a class="brand" href="#top" aria-label="刘佳鑫 Jax 首页">
+        <svg viewBox="0 0 40 28" aria-hidden="true">
+          <path d="M2 25 12 11l4 5L27 3l11 22H2Z" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="27" cy="3" r="2.4" fill="#ff5b1f"/>
+        </svg>
+        <span class="brand-cn">刘佳鑫</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-en">Jax</span>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <a href="#metrics">核心战绩</a>
+        <a href="#work">代表作品</a>
+        <a href="#siren">塞壬之环</a>
+        <a href="#about">博弈与关于</a>
+        <a href="work.html" data-transition>完整作品集 ↗</a>
+      </nav>
+
+      <div class="head-tools">
+        <div class="mode-switch" role="group" aria-label="浏览模式切换">
+          <button type="button" data-set-mode="explore" aria-pressed="true">探索</button>
+          <button type="button" data-set-mode="quick" aria-pressed="false">速读</button>
+        </div>
+        <button type="button" class="head-cta" data-magnetic="0.28" data-open-contact>联系我</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subtle fixed mountain texture -->
+  <div class="terrain-bg" aria-hidden="true"></div>
+
+  <main>
+    <!-- ====================================================================
+         BEAT 1 · HERO: Bilingual Nameplate + Manifesto + Reactive Mountain
+         ==================================================================== -->
+    <div class="hero-stage">
+      <section class="hero" id="top" aria-label="山路履历地图">
+        <canvas id="landscape" aria-hidden="true"></canvas>
+        <canvas id="rain" aria-hidden="true"></canvas>
+
+        <div class="hero-copy">
+          <!-- Designer Bilingual Nameplate -->
+          <div class="name-lockup" aria-label="刘佳鑫 Jax">
+            <span class="seal-stamp" aria-hidden="true">鑫</span>
+            <span class="name-cn">刘佳鑫</span>
+            <span class="name-slash" aria-hidden="true"></span>
+            <span class="name-en" lang="en">Jax</span>
+          </div>
+
+          <!-- Prominent Personal Manifesto -->
+          <h1 class="hero-motto" lang="en">
+            Play <em>positive-sum</em><br>games.
+          </h1>
+
+          <!-- Role + Status cleanly stacked in two lines -->
+          <div class="role-stack">
+            <div class="role-top">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>AI 产品运营 / GTM</span>
+            </div>
+            <div class="role-meta">2028 届 · 实习 · 即刻到岗</div>
+          </div>
+
+          <p class="hero-sub">
+            我会用 AI <b>把想法做成产品</b>，也会用内容<b>把它送到用户手里</b>——独立上线 3 款工具，零预算冷启动 150+ 用户，单条内容 1.3w+ 播放。
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-magnetic="0.22" data-set-mode="quick">15 秒看核心数据 ↓</button>
+            <a class="btn btn-ghost" data-magnetic="0.22" href="work.html" data-transition>进入作品集 ↗</a>
+            <button type="button" class="btn btn-ghost" data-open-contact>名片 / 简历</button>
+          </div>
+        </div>
+
+        <!-- 4 Summit Markers -->
+        <div class="peaks" aria-label="点击山峰直达章节">
+          <button type="button" class="marker"
+            data-u="0.388" data-v="0.667" data-no="01"
+            data-kicker="COLD START"
+            data-title="四级备考工作台"
+            data-metric="0 预算冷启动 150+ 独立用户"
+            data-desc="Codex 独立开发上线，小红书单篇 6% 评论率引流，20+ 条真实反馈闭环迭代。"
+            data-href="#work" data-cta="看转化漏斗 ↓">
+            <span class="no">01</span>冷启动峰
+          </button>
+
+          <button type="button" class="marker"
+            data-u="0.479" data-v="0.085" data-no="02"
+            data-kicker="GAME JAM · TOP 5"
+            data-title="《塞壬之环》"
+            data-metric="成都 Game Jam 全场第 5 名"
+            data-desc="5 人团队负责核心策划、音效设计、试玩调优与路演主讲，点击可听游戏原声。"
+            data-href="#siren" data-cta="听塞壬原声 ↓">
+            <span class="no">02</span>塞壬之环
+          </button>
+
+          <button type="button" class="marker"
+            data-u="0.604" data-v="0.500" data-no="03"
+            data-kicker="CONTENT × SKILL"
+            data-title="自媒体与 AI Skill"
+            data-metric="单条 1.3w+ 播放 · 赞藏率 >30%"
+            data-desc="20+ 期哲学与博弈论视频，自研 Codex Skill 把分镜生成与剪辑变成自动化流水线。"
+            data-href="#work" data-cta="看工作流节点 ↓">
+            <span class="no">03</span>内容与Skill
+          </button>
+
+          <button type="button" class="marker"
+            data-u="0.770" data-v="0.208" data-no="04"
+            data-kicker="DIRECT CONTACT"
+            data-title="聊聊正和合作"
+            data-metric="成都线下 / 全国远程 · 5天/周"
+            data-desc="直接打开我的联系方式、PDF 简历与定向投递入口。"
+            data-href="#contact" data-modal="contact" data-cta="打开联系名片 →">
+            <span class="no">04</span>联系我
+          </button>
+        </div>
+
+        <!-- Floating Summit Preview Card -->
+        <aside class="peek" hidden aria-live="polite">
+          <button type="button" class="x" aria-label="关闭预览">×</button>
+          <div class="k">SUMMIT 01</div>
+          <strong>标题</strong>
+          <div class="metric">指标</div>
+          <p>描述</p>
+          <a class="go" href="#work">查看详情 →</a>
+        </aside>
+
+        <!-- Bottom Trail Bar -->
+        <div class="hero-bar">
+          <div class="walk-ctl">
+            <button type="button" class="key" id="walk-left" aria-label="沿山路向左走">←</button>
+            <button type="button" class="key" id="walk-right" aria-label="沿山路向右走">→</button>
+            <span id="hint">移动视角感受立体山脊 · 点击山峰直达章节</span>
+          </div>
+          <div class="coords">
+            <span>N 30°40′ E 104°04′ · CHENGDU</span>
+            <a href="#metrics">向下阅读 ↓</a>
+          </div>
+        </div>
+
+        <span class="sr" aria-live="polite" id="announce"></span>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         BEAT 2 · METRICS DASHBOARD & 4-STEP VISUAL LOOP
+         ==================================================================== -->
+    <div class="main-content">
+      <section id="metrics" class="sec reveal">
+        <div class="sec-head">
+          <div>
+            <div class="kicker">01 · IMPACT SNAPSHOT</div>
+            <h2>四个数字，看懂我的交付闭环</h2>
+          </div>
+          <a class="tlink" href="work.html" data-transition>全部 6 篇深度复盘 ↗</a>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card" data-spotlight>
+            <span class="code">01 / COLD START</span>
+            <div class="num"><span data-count="150">150</span><em>+</em></div>
+            <strong>零投放获取独立试用用户</strong>
+            <p>CET-4 工具小红书首发获 6% 评论率（100+ 求链接），私信承接并闭环 20+ 条迭代反馈。</p>
+          </article>
+
+          <article class="stat-card" data-spotlight>
+            <span class="code">02 / CONTENT × SKILL</span>
+            <div class="num"><span data-count="1.3" data-decimals="1">1.3</span><em>w+</em></div>
+            <strong>单条爆款与自研视频 Skill</strong>
+            <p>20+ 期哲学博弈内容，小红书赞藏率超 30%；自研 Skill 自动化生成手绘分镜与剪映草稿。</p>
+          </article>
+
+          <article class="stat-card" data-spotlight>
+            <span class="code">03 / GAME JAM PITCH</span>
+            <div class="num">Top&nbsp;<span data-count="5">5</span></div>
+            <strong>成都 Game Jam《塞壬之环》</strong>
+            <p>5 人小队包揽核心策划、音效设计、试玩调优与全场路演主讲，获现场玩家高口碑。</p>
+          </article>
+
+          <article class="stat-card" data-spotlight>
+            <span class="code">04 / USER INSIGHT</span>
+            <div class="num"><span data-count="1500" data-comma="true">1,500</span><em>+</em></div>
+            <strong>小米汽车一线潜客当面洞察</strong>
+            <p>两月累计接待超千组购车用户，用语音场景演示化解触控顾虑，反哺门店标准讲解话术。</p>
+          </article>
+        </div>
+
+        <!-- Intuitive 4-Step Visual Strip -->
+        <div class="flow-strip" aria-label="0 到 1 产品与增长闭环">
+          <div class="flow-step">
+            <small>STEP 01 · INSIGHT</small>
+            <b>抓真实摩擦</b>
+            <span>从考前焦虑、格式报错与试驾犹豫里定位真痛点</span>
+          </div>
+          <div class="flow-step">
+            <small>STEP 02 · BUILD</small>
+            <b>AI 极速搓原型</b>
+            <span>用 Claude / Gemini / Codex 快速上线可交互实物</span>
+          </div>
+          <div class="flow-step">
+            <small>STEP 03 · LAUNCH</small>
+            <b>高共鸣内容获客</b>
+            <span>拆解小红书痛点图文与抖音完播钩子，零预算拉新</span>
+          </div>
+          <div class="flow-step">
+            <small>STEP 04 · ITERATE</small>
+            <b>私域反馈与工具化</b>
+            <span>1v1 回访排定迭代优先级，把重复动作写成 AI Skill</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           BEAT 3 · VISUAL SHOWCASE CARDS (Low Text, High Clarity)
+           ================================================================== -->
+      <section id="work" class="sec reveal">
+        <div class="sec-head">
+          <div>
+            <div class="kicker">02 · SELECTED WORK</div>
+            <h2>做出来的工具，与跑出来的增长</h2>
+          </div>
+          <a class="tlink" href="work.html" data-transition>去作品集看完整拆解 ↗</a>
+        </div>
+
+        <div class="showcase-grid">
+          <!-- Wide Featured Card: CET-4 Copilot -->
+          <article class="scard wide" data-spotlight data-tilt="3.5">
+            <div>
+              <div class="scard-top">
+                <span>2026.10 – 至今 · 独立产品与增长</span>
+                <span class="pill">0→1 完整闭环</span>
+              </div>
+              <h3>CET-4 Copilot · 四级备考工作台</h3>
+              <p class="one-liner">砍掉主流背词 App 的开屏广告与社交噪音，独立上线即开即练 Web 工具，并通过单篇小红书笔记完成种子用户冷启动与回访迭代。</p>
+              <ul class="kpi-pills">
+                <li><b>1,700</b> 首发浏览</li>
+                <li><b>6%</b> 求链接评论率</li>
+                <li><b>20+</b> 反馈驱动改版</li>
+                <li><b>小程序</b> 迁移筹备中</li>
+              </ul>
+              <div class="scard-foot">
+                <a class="btn btn-primary" href="https://cet4-study-jiaxi.floot.app/" target="_blank" rel="noopener">在线试用 ↗</a>
+                <a class="tlink" href="work.html#cet4" data-transition>冷启动复盘 →</a>
+              </div>
+            </div>
+
+            <aside class="funnel-box" aria-label="小红书冷启动漏斗">
+              <span class="f-title">COLD-START FUNNEL · 零预算自然流量</span>
+              <div class="f-row">
+                <div class="f-top"><span>首发痛点笔记浏览</span><b>1,700+</b></div>
+                <div class="f-bar"><i style="width:100%"></i></div>
+              </div>
+              <div class="f-row">
+                <div class="f-top"><span>点赞与收藏（81 赞 / 30 藏）</span><b>111</b></div>
+                <div class="f-bar"><i style="width:52%"></i></div>
+              </div>
+              <div class="f-row">
+                <div class="f-top"><span>评论区主动「求链接」</span><b>100+ 条</b></div>
+                <div class="f-bar"><i style="width:46%"></i></div>
+              </div>
+              <div class="f-row">
+                <div class="f-top"><span>私信触达 → 独立试用用户</span><b>150+ 人</b></div>
+                <div class="f-bar"><i style="width:68%"></i></div>
+              </div>
+            </aside>
+          </article>
+
+          <!-- Half Card 1: Self-Media & Self-Built AI Skill -->
+          <article class="scard" data-spotlight data-tilt="4.5">
+            <div>
+              <div class="scard-top">
+                <span>抖音 / 小红书 / 公众号 · GitHub 开源</span>
+                <span class="pill">内容 × 自研 Skill</span>
+              </div>
+              <h3>哲学科普账号 × 自研 <code>jax-handdraw-video</code></h3>
+              <p class="one-liner">更新 20+ 期博弈论与思想实验，独立开源逐笔手绘讲解视频 Skill：按旁白实测秒数算绘制预算，自动串联分镜、线稿绘制、笔声与成片合成。</p>
+
+              <div class="pipe-visual" aria-label="jax-handdraw-video 自动化工作流">
+                <span>口播&amp;秒数预算</span><i>→</i><span>手绘分镜</span><i>→</i><span>逐笔绘制&amp;笔声</span><i>→</i><span>渲染验收</span>
+              </div>
+
+              <ul class="kpi-pills">
+                <li><b>1.3w+</b>《奥卡姆的剃刀》播放</li>
+                <li><b>&gt;30%</b> 小红书赞藏率</li>
+                <li><b>开源</b> jax-handdraw-video</li>
+              </ul>
+            </div>
+            <div class="scard-foot">
+              <a class="btn btn-ghost" style="padding:8px 14px;font-size:12.5px;" href="https://github.com/liujiaxin2006/jax-handdraw-video" target="_blank" rel="noopener">Skill 开源仓库 ↗</a>
+              <a class="tlink" href="work.html#content-skill" data-transition>看工作流拆解 →</a>
+            </div>
+          </article>
+
+          <!-- Half Card 2: AnyToPNG + Xiaomi Offline Insight -->
+          <article class="scard" data-spotlight data-tilt="4.5">
+            <div>
+              <div class="scard-top">
+                <span>出海 SEO 实验 &amp; 线下场景转化</span>
+                <span class="pill">线上 + 线下洞察</span>
+              </div>
+              <h3>AnyToPNG 出海站 &amp; 小米一线实战</h3>
+              <p class="one-liner">线上从英文搜索词 <code>heic to png</code> 切入搭建多格式转换站并追踪 GSC 收录；线下在小米汽车把复杂智驾座舱翻译成燃油车车主一听就懂的语音现场演示。</p>
+              <ul class="kpi-pills">
+                <li><b>AnyToPNG</b> 多格式着陆页</li>
+                <li><b>2 场</b> 商圈外展复盘</li>
+                <li><b>话术 SOP</b> 门店推广采纳</li>
+              </ul>
+            </div>
+            <div class="scard-foot">
+              <a class="btn btn-ghost" style="padding:8px 14px;font-size:12.5px;" href="https://anytopng.pages.dev/" target="_blank" rel="noopener">体验 AnyToPNG ↗</a>
+              <a class="tlink" href="work.html#anytopng" data-transition>看 SEO 诊断与洞察 →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         BEAT 4 · GAME JAM SHOWCASE: 《塞壬之环》 + REAL OST + DRAG CAROUSEL
+         ==================================================================== -->
+    <section id="siren" class="siren-wrap reveal" aria-labelledby="siren-title">
+      <div class="siren-bg" style="background-image:url('assets/siren/opera-house.webp')" aria-hidden="true"></div>
+      <div class="siren-inner">
+        <div class="kicker">03 · GAME JAM FEATURE · 5TH PLACE</div>
+
+        <div class="siren-hero">
+          <figure class="poster" data-tilt="8">
+            <img src="assets/siren/poster.webp" width="723" height="1024" loading="lazy" alt="《塞壬之环》官方黑白剪纸海报">
+            <figcaption>
+              <span>RING OF THE SIREN</span>
+              <span>CHENGDU JAM</span>
+            </figcaption>
+          </figure>
+
+          <div class="siren-copy">
+            <div class="award-row">
+              <span class="award-pill gold">🏆 成都 Game Jam 第 5 名</span>
+              <span class="award-pill">5 人跨职能团队</span>
+              <span class="award-pill">试玩高口碑解谜</span>
+            </div>
+            <h2 id="siren-title">《塞壬之环》</h2>
+            <p class="sub" lang="en">Trapped inside a monochrome space-opera loop — follow the Siren’s voice to break the ring.</p>
+            <p>主角被困在无限循环的古典歌剧院圆环里，唯有倾听塞壬歌声中的线索并解开舞台机关才能逃离。我在 5 人小队中串联起<b>玩法叙事、声音线索与最终登台路演</b>：</p>
+
+            <div class="role-chips">
+              <div class="rchip">
+                <small>01 · DESIGN</small>
+                <b>核心策划</b>
+                <span>圆环任务闭环与限时范围控制</span>
+              </div>
+              <div class="rchip">
+                <small>02 · AUDIO</small>
+                <b>音效设计</b>
+                <span>用歌声空间感与混响做听觉引导</span>
+              </div>
+              <div class="rchip">
+                <small>03 · OPS</small>
+                <b>试玩运营</b>
+                <span>蹲守展位抓卡点、实时调优反馈</span>
+              </div>
+              <div class="rchip">
+                <small>04 · PITCH</small>
+                <b>现场路演</b>
+                <span>3 分钟高密度视听演示拿下第 5 名</span>
+              </div>
+            </div>
+
+            <!-- Real Game Soundtrack Player -->
+            <div class="ost-player" aria-label="《塞壬之环》游戏原声播放器">
+              <audio id="siren-audio" preload="metadata" src="assets/siren/siren-ost.mp3"></audio>
+              <button type="button" class="play-morph" data-magnetic="0.25" aria-pressed="false" aria-label="播放《塞壬之环》游戏原声">
+                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path class="icon-shape" d="M5 3.5L16 10L5 16.5V3.5Z"/>
+                </svg>
+              </button>
+              <div class="ost-meta">
+                <div class="ost-top">
+                  <span>塞壬之环 OST · Eternal Shadows</span>
+                  <small class="ost-time">00:00 / 05:48</small>
+                </div>
+                <div class="ost-scrub" title="点击跳转播放进度">
+                  <div class="ost-fill"></div>
+                </div>
+              </div>
+              <div class="eq-bars" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+
+            <a class="tlink" href="work.html#siren-case" data-transition>查看全部 9 张分镜设定与路演复盘 →</a>
+          </div>
+        </div>
+
+        <!-- Draggable Scene Carousel -->
+        <div class="carousel-wrap">
+          <div class="carousel-head">
+            <span>DRAG OR CLICK TO INSPECT SCENES · 按住左右拖动 / 点击放大</span>
+            <div class="carousel-nav">
+              <button type="button" class="c-arrow c-prev" aria-label="上一组画面">←</button>
+              <button type="button" class="c-arrow c-next" aria-label="下一组画面">→</button>
+            </div>
+          </div>
+
+          <div class="carousel-track" aria-label="《塞壬之环》场景画廊">
+            <figure class="shot">
+              <button type="button" data-zoom="assets/siren/cockpit.webp">
+                <img src="assets/siren/cockpit.webp" width="1024" height="576" loading="lazy" alt="驾驶舱直视白色宇宙引力漩涡">
+              </button>
+              <figcaption><span>01 · 坠入引力环</span><span>＋</span></figcaption>
+            </figure>
+
+            <figure class="shot">
+              <button type="button" data-zoom="assets/siren/astronaut-vortex.webp">
+                <img src="assets/siren/astronaut-vortex.webp" width="1024" height="576" loading="lazy" alt="宇航员失重坠入深渊圆环">
+              </button>
+              <figcaption><span>02 · 失重循环</span><span>＋</span></figcaption>
+            </figure>
+
+            <figure class="shot">
+              <button type="button" data-zoom="assets/siren/paper-stage.webp">
+                <img src="assets/siren/paper-stage.webp" width="1024" height="639" loading="lazy" alt="剪纸层次感的古典剧场舞台">
+              </button>
+              <figcaption><span>03 · 剪纸古典舞台</span><span>＋</span></figcaption>
+            </figure>
+
+            <figure class="shot">
+              <button type="button" data-zoom="assets/siren/theater-spotlight.webp">
+                <img src="assets/siren/theater-spotlight.webp" width="1024" height="576" loading="lazy" alt="空荡歌剧院追光下的塞壬歌者">
+              </button>
+              <figcaption><span>04 · 追光下的歌声</span><span>＋</span></figcaption>
+            </figure>
+
+            <figure class="shot">
+              <button type="button" data-zoom="assets/siren/corridor-ghost.webp">
+                <img src="assets/siren/corridor-ghost.webp" width="1024" height="576" loading="lazy" alt="巴洛克雕花回声走廊深处剪影">
+              </button>
+              <figcaption><span>05 · 回声长廊迷宫</span><span>＋</span></figcaption>
+            </figure>
+
+            <figure class="shot">
+              <button type="button" data-zoom="assets/siren/spaceship.webp">
+                <img src="assets/siren/spaceship.webp" width="1024" height="576" loading="lazy" alt="破环而出驶向星海的飞船">
+              </button>
+              <figcaption><span>06 · 破环逃离</span><span>＋</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         BEAT 5 · POSITIVE-SUM INTERACTIVE GAME + COMPACT ACCORDION BIO
+         ==================================================================== -->
+    <div class="main-content">
+      <section id="about" class="sec reveal" style="border-bottom:0;">
+        <div class="sec-head">
+          <div>
+            <div class="kicker">04 · PHILOSOPHY &amp; ABOUT</div>
+            <h2>玩正和游戏的人，怎么做事？</h2>
+          </div>
+        </div>
+
+        <div class="dual-sec">
+          <!-- Left: 5-Round Positive-Sum Game -->
+          <div class="pd-card" data-spotlight>
+            <span class="kicker" style="margin-bottom:4px;">INTERACTIVE · 5 ROUNDS</span>
+            <h3>和 Jax 下一局「正和博弈」</h3>
+            <p class="pd-sub">双方合作各 +3（总和最大）；单方背叛 +5 / +0；互相背叛各 +1。看看 5 轮之后我们的总分：</p>
+
+            <div class="scores">
+              <span>你的得分 <b data-score="you">0</b></span>
+              <span>Jax 得分 <b data-score="jax">0</b></span>
+            </div>
+
+            <div class="rounds" aria-label="五轮博弈记录">
+              <div class="round"><span>R1</span></div>
+              <div class="round"><span>R2</span></div>
+              <div class="round"><span>R3</span></div>
+              <div class="round"><span>R4</span></div>
+              <div class="round"><span>R5</span></div>
+            </div>
+
+            <p class="game-msg" aria-live="polite">第一步我永远先选合作。来做个 15 秒的小测试：</p>
+
+            <div class="pd-actions">
+              <button type="button" class="btn btn-primary" data-move="C">选择合作</button>
+              <button type="button" class="btn btn-ghost" data-move="D">试着背叛</button>
+              <button type="button" class="btn btn-ghost pd-reset" hidden>重玩 ↺</button>
+            </div>
+          </div>
+
+          <!-- Right: Compact Bio + Smooth Accordion FAQ -->
+          <div class="bio-card" data-spotlight>
+            <div class="bio-head">
+              <h3>刘佳鑫 · Jax</h3>
+              <span>成都外国语学院 · 播音与主持 · 2028 届</span>
+            </div>
+
+            <div class="bio-tags">
+              <span><b style="color:var(--accent);font-family:var(--mono);font-weight:600;margin-right:5px;">01</b>内容表达与路演</span>
+              <span><b style="color:var(--accent);font-family:var(--mono);font-weight:600;margin-right:5px;">02</b>Claude / Gemini / Codex</span>
+              <span><b style="color:var(--accent);font-family:var(--mono);font-weight:600;margin-right:5px;">03</b>Excel 透视与 SQL</span>
+              <span><b style="color:var(--accent);font-family:var(--mono);font-weight:600;margin-right:5px;">04</b>山野徒步</span>
+            </div>
+
+            <div class="accordion">
+              <div class="acc-item open">
+                <button type="button" class="acc-btn" aria-expanded="true">
+                  <span>加入团队第一周，我能立刻上手交付什么？</span>
+                  <span class="acc-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="acc-panel">
+                  <div class="acc-inner">
+                    <p>前 3 天摸透产品核心场景与竞品爆款结构；第 1 周内即可独立产出小红书痛点图文与抖音前三秒钩子演示视频，1v1 承接首批种子用户并建立反馈优先级表推动小步迭代。</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="acc-item">
+                <button type="button" class="acc-btn" aria-expanded="false">
+                  <span>平时怎么用 AI 给内容和运营提效？</span>
+                  <span class="acc-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="acc-panel">
+                  <div class="acc-inner">
+                    <p>只要一件事重复做过三次，我就会封装成可复用工作流。做哲学科普号时，我开源了逐笔手绘白板讲解 Skill（<a href="https://github.com/liujiaxin2006/jax-handdraw-video" target="_blank" rel="noopener" style="color:var(--accent);border-bottom:1px solid currentColor;">jax-handdraw-video ↗</a>），按旁白实测秒数规划绘制预算，把分镜、逐笔绘制、笔声分层与增量返修串成标准工程。</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="acc-item">
+                <button type="button" class="acc-btn" aria-expanded="false">
+                  <span>除了做产品，我还擅长什么？到岗怎么安排？</span>
+                  <span class="acc-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="acc-panel">
+                  <div class="acc-inner">
+                    <p>擅长把复杂功能讲得通俗有吸引力——哲学科普视频单条 1.3w+ 播放，成都 Game Jam 负责现场路演拿下全场第 5 名，线下也当面接待沟通了 1,500+ 组真实用户。目前可即刻到岗，每周稳定 5 天，成都线下驻场或全国远程均可。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Crisp Bottom CTA Banner -->
+      <div class="bottom-cta">
+        <div class="cta-strip">
+          <div>
+            <div class="kicker" style="margin-bottom:4px;">READY FOR DAY ONE</div>
+            <h2>期待和你的团队一起，把好产品送到更多人手里。</h2>
+            <p>可即刻到岗 · 每周 5 天 · 成都线下 / 全国远程</p>
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-magnetic="0.24" data-open-contact>打开联系名片</button>
+            <a class="btn btn-ghost" href="work.html" data-transition>阅读完整作品集 ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <span>© 2026 刘佳鑫 · Jax — Play positive-sum games.</span>
+    <div style="display:flex;gap:18px;flex-wrap:wrap;">
+      <a href="#top">回到山顶视野 ↑</a>
+      <a href="work.html" data-transition>作品集档案 ↗</a>
+      <button type="button" style="color:var(--accent);font:600 12px var(--mono);" data-open-contact>1065433314@qq.com</button>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       #24 INSTANT CONTACT MODAL (Opens immediately from top-right CTA!)
+       ====================================================================== -->
+  <dialog id="contact-modal" class="contact-modal" aria-labelledby="cmodal-title">
+    <div class="cmodal-inner">
+      <button type="button" class="cmodal-close" aria-label="关闭联系卡片">×</button>
+      <div class="role-line" style="margin-bottom:6px;">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>可即刻到岗 · 每周 5 天 · 成都线下 / 全国远程</span>
+      </div>
+      <h3 id="cmodal-title">联系刘佳鑫 · Jax</h3>
+      <p class="c-sub">AI 产品运营 / GTM 实习（2028 届）· 收到邮件通常数小时内回复，也欢迎发一道贵司真实业务小考题试试手。</p>
+
+      <div class="email-box">
+        <code>1065433314@qq.com</code>
+        <button type="button" class="state-btn" data-copy="1065433314@qq.com">复制邮箱</button>
+      </div>
+
+      <div class="cmodal-grid">
+        <a class="btn btn-primary" href="mailto:1065433314@qq.com?subject=%E4%BB%8E%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99%E8%81%94%E7%B3%BB%EF%BC%9A%E8%81%8A%E8%81%8A%20AI%20%E4%BA%A7%E5%93%81%E4%B8%8E%E5%A2%9E%E9%95%BF%E5%AE%9E%E4%B9%A0">直接发邮件 ↗</a>
+        <a class="btn btn-ghost" href="assets/liujiaxin-resume.pdf" target="_blank" rel="noopener">查看 / 下载简历 PDF ↗</a>
+      </div>
+
+      <form class="abm-box abm-form" novalidate>
+        <label for="modal-abm">🎯 生成定向投递专属链接（?for=团队名 自动定制首屏问候）</label>
+        <div class="abm-row">
+          <input id="modal-abm" type="text" maxlength="24" placeholder="输入目标团队名，如 MiniMax / 月之暗面">
+          <button type="submit" class="state-btn">生成并复制</button>
+        </div>
+        <p class="abm-err" hidden>请先输入目标公司或团队名称</p>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Image Lightbox -->
+  <dialog class="lightbox" aria-label="作品大图预览">
+    <button type="button" class="lb-close" aria-label="关闭大图">关闭 ×</button>
+    <figure>
+      <img src="" alt="">
+      <figcaption></figcaption>
+    </figure>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/terrain.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

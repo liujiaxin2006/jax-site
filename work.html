@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060606">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 28'%3E%3Crect width='40' height='28' rx='4' fill='%23060606'/%3E%3Cpath d='M4 24 13 12l4 4L27 4l9 20H4Z' fill='none' stroke='%23f2f0ea' stroke-width='2.2'/%3E%3Ccircle cx='27' cy='4' r='2.8' fill='%23ff5b1f'/%3E%3C/svg%3E">
+  <title>作品集与复盘档案 · 刘佳鑫 Jax</title>
+  <meta name="description" content="刘佳鑫（Jax）的 0→1 产品冷启动、Game Jam《塞壬之环》、自研 AI 视频 Skill 与用户洞察完整作品集。">
+  <link rel="canonical" href="https://jaxliu.de5.net/work.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jaxliu.de5.net/work.html">
+  <meta property="og:title" content="作品集与复盘档案 · 刘佳鑫 Jax">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#cet4">跳到第一个案例</a>
+  <div class="scroll-bar" aria-hidden="true"></div>
+  <div class="curtain" aria-hidden="true"><span>Play positive-sum games.</span></div>
+
+  <!-- Personalized ABM Banner (?for=TeamName) -->
+  <div class="for-banner" hidden>
+    <span>📂 正在为 <b class="for-name">团队</b> 展示刘佳鑫（Jax）的作品与复盘档案。</span>
+    <button type="button" data-open-contact>打开联系名片 →</button>
+  </div>
+
+  <!-- Header -->
+  <header class="site-head scrolled">
+    <div class="head-inner">
+      <a class="brand" href="index.html" data-transition aria-label="返回刘佳鑫个人主页">
+        <svg viewBox="0 0 40 28" aria-hidden="true">
+          <path d="M2 25 12 11l4 5L27 3l11 22H2Z" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="27" cy="3" r="2.4" fill="#ff5b1f"/>
+        </svg>
+        <span class="brand-cn">刘佳鑫</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-en">Jax</span>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html" data-transition>← 返回山路主页</a>
+        <a href="#cet4">四级冷启动</a>
+        <a href="#siren-case">塞壬之环</a>
+        <a href="#content-skill">自媒体&amp;Skill</a>
+        <a href="#xiaomi">小米一线洞察</a>
+        <a href="#anytopng">出海实验</a>
+        <a href="work.html" aria-current="page">作品集</a>
+      </nav>
+
+      <div class="head-tools">
+        <a class="btn btn-ghost" style="padding:6px 12px;font-size:12px;" href="assets/liujiaxin-resume.pdf" target="_blank" rel="noopener">PDF 简历 ↗</a>
+        <button type="button" class="head-cta" data-magnetic="0.28" data-open-contact>联系我</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="terrain-bg" aria-hidden="true"></div>
+
+  <main style="position:relative;z-index:3;">
+    <!-- Portfolio Hero -->
+    <section class="page-hero">
+      <div class="kicker">PORTFOLIO ARCHIVE · 0→1 PROOFS</div>
+      <h1>把想法搓成产品，再用内容和笨功夫跑通闭环。</h1>
+      <p class="sec-lead">
+        按能力维度筛选查看。每篇只保留最关键的<strong>洞察、动作、真实数据与复盘反思</strong>。
+      </p>
+
+      <div class="filter-bar" role="group" aria-label="按维度筛选案例">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">全部案例 (5)</button>
+        <button type="button" class="chip" data-filter="growth" aria-pressed="false">0→1 冷启动增长</button>
+        <button type="button" class="chip" data-filter="ai" aria-pressed="false">AI 产品与自研 Skill</button>
+        <button type="button" class="chip" data-filter="story" aria-pressed="false">内容叙事与路演</button>
+        <button type="button" class="chip" data-filter="research" aria-pressed="false">用户洞察与迭代</button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CASE 01 · CET-4 Copilot
+         ==================================================================== -->
+    <article id="cet4" class="case reveal" data-cat="growth ai research">
+      <div class="case-top">
+        <div>
+          <div class="kicker">CASE 01 · 2026.10 – 至今 · 独立产品与增长运营</div>
+          <h2>CET-4 Copilot · 四级备考 Web 工具</h2>
+          <div class="case-tags">
+            <span>小红书零预算获客</span>
+            <span>1v1 种子用户运营</span>
+            <span>Codex 独立开发</span>
+            <span>反馈驱动改版</span>
+          </div>
+        </div>
+        <a class="btn btn-primary" data-magnetic="0.22" href="https://cet4-study-jiaxi.floot.app/" target="_blank" rel="noopener">在线体验产品 ↗</a>
+      </div>
+
+      <div class="case-kpis">
+        <div data-spotlight><b>1,700+</b><span>首发笔记自然浏览</span></div>
+        <div data-spotlight><b>6% (100+条)</b><span>评论区主动求链接率</span></div>
+        <div data-spotlight><b>150+</b><span>零投放独立试用用户</span></div>
+        <div data-spotlight><b>20+ 条</b><span>反馈收集并 100% 回访闭环</span></div>
+      </div>
+
+      <div class="case-body">
+        <div class="cblock" data-spotlight>
+          <h3>01 / 痛点与 MVP 收敛</h3>
+          <p>主流背词软件开屏广告与社交打卡过重。我将手机端需求收敛为「<b>今日高频词 → 听力阅读微练 → 盲点复盘 → 次日队列</b>」四步，用 Codex 独立上线即开即练 Web 版。</p>
+        </div>
+
+        <div class="cblock" data-spotlight>
+          <h3>02 / 冷启动获客漏斗</h3>
+          <p>从考前冲刺痛点切入发小红书首发笔记，获 <b>81 赞、30 收藏、100+ 条求链接评论</b>；通过逐条私信发放链接并轻提问，零成本转化 150+ 名真实试用同学。</p>
+        </div>
+
+        <div class="cblock" data-spotlight>
+          <h3>03 / 反馈排序与关键改版</h3>
+          <ul>
+            <li>Excel 汇总 20+ 条反馈按影响面排序：补齐<b>生词音标与双语解析</b>；</li>
+            <li>将单次阅读缩至 <b>4–5 题微练习</b>降低手机端中途退出率，改后逐一回访确认解决。</li>
+          </ul>
+        </div>
+
+        <div class="cblock reflect">
+          <h3>04 / 复盘：如果重来一次</h3>
+          <p>人工私信高峰期易受平台频次限制，且纯网页缺少固定回访入口。下一步正推进<b>微信小程序迁移</b>，并配置社群自动欢迎语承接漏斗。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ====================================================================
+         CASE 02 · Game Jam 《塞壬之环》
+         ==================================================================== -->
+    <article id="siren-case" class="case reveal" data-cat="story research">
+      <div class="case-top">
+        <div>
+          <div class="kicker">CASE 02 · 成都 Game Jam · 5 人团队 · 全场第 5 名</div>
+          <h2>《塞壬之环》· 太空歌剧叙事解谜游戏</h2>
+          <div class="case-tags">
+            <span>核心策划</span>
+            <span>现场路演主讲</span>
+            <span>音效与听觉交互</span>
+            <span>试玩运营 (Playtest)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Embedded Real OST Player -->
+      <div class="ost-player" style="margin-bottom:22px;" aria-label="《塞壬之环》游戏原声播放器">
+        <audio id="siren-audio" preload="metadata" src="assets/siren/siren-ost.mp3"></audio>
+        <button type="button" class="play-morph" data-magnetic="0.25" aria-pressed="false" aria-label="播放《塞壬之环》游戏原声">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path class="icon-shape" d="M5 3.5L16 10L5 16.5V3.5Z"/>
+          </svg>
+        </button>
+        <div class="ost-meta">
+          <div class="ost-top">
+            <span>塞壬之环游戏原声 · Eternal Shadows</span>
+            <small class="ost-time">00:00 / 05:48</small>
+          </div>
+          <div class="ost-scrub" title="点击跳转进度">
+            <div class="ost-fill"></div>
+          </div>
+        </div>
+        <div class="eq-bars" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+
+      <div class="case-body">
+        <div class="cblock" data-spotlight>
+          <h3>01 / 玩法设定与听觉引导</h3>
+          <p>主角被困在黑白剪纸风的古典歌剧院圆环中无法逃离。我从<b>「塞壬的歌声既是诱惑也是路标」</b>切入设计解谜闭环，并利用播音专业对声音空间感的把控，通过歌声远近、滤波与混响变化引导玩家寻路。</p>
+        </div>
+
+        <div class="cblock" data-spotlight>
+          <h3>02 / 试玩调优与第 5 名路演</h3>
+          <p>展位试玩期间观察野生玩家超过 30 秒的操作卡点，协同队友实时微调提示反馈；最终路演以高反差视听悬念开场，在十余支队伍中拿下<b>全场第 5 名</b>与极佳玩家口碑。</p>
+        </div>
+
+        <div class="cblock full">
+          <h3>03 / 完整 9 幅游戏分镜与场景设定（点击放大）</h3>
+          <div class="grid-9">
+            <figure class="shot"><button type="button" data-zoom="assets/siren/cockpit.webp"><img src="assets/siren/cockpit.webp" loading="lazy" alt="驾驶舱直视宇宙引力环"></button><figcaption><span>01 · 驾驶舱引力异常</span><span>＋</span></figcaption></figure>
+            <figure class="shot"><button type="button" data-zoom="assets/siren/astronaut-vortex.webp"><img src="assets/siren/astronaut-vortex.webp" loading="lazy" alt="宇航员坠入圆环深渊"></button><figcaption><span>02 · 坠入莫比乌斯环</span><span>＋</span></figcaption></figure>
+            <figure class="shot"><button type="button" data-zoom="assets/siren/credits.webp"><img src="assets/siren/credits.webp" loading="lazy" alt="剪纸漩涡序幕"></button><figcaption><span>03 · 漩涡序幕标题</span><span>＋</span></figcaption></figure>
+            <figure class="shot"><button type="button" data-zoom="assets/siren/paper-stage.webp"><img src="assets/siren/paper-stage.webp" loading="lazy" alt="剪纸古典剧场舞台"></button><figcaption><span>04 · 剪纸舞台迷局</span><span>＋</span></figcaption></figure>
+            <figure class="shot"><button type="button" data-zoom="assets/siren/opera-house.webp"><img src="assets/siren/opera-house.webp" loading="lazy" alt="破败歌剧院俯瞰追光"></button><figcaption><span>05 · 歌剧院全景追光</span><span>＋</span></figcaption></figure>
+            <figure class="shot"><button type="button" data-zoom="assets/siren/theater-spotlight.webp"><img src="assets/siren/theater-spotlight.webp" loading="lazy" alt="空席直视舞台歌者"></button><figcaption><span>06 · 塞壬独唱线索</span><span>＋</span></figcaption></figure>
+            <figure class="shot"><button type="button" data-zoom="assets/siren/corridor-ghost.webp"><img src="assets/siren/corridor-ghost.webp" loading="lazy" alt="巴洛克走廊深处歌者"></button><figcaption><span>07 · 雕花回声走廊</span><span>＋</span></figcaption></figure>
+            <figure class="shot"><button type="button" data-zoom="assets/siren/curtain-light.webp"><img src="assets/siren/curtain-light.webp" loading="lazy" alt="白色帷幕对称长廊"></button><figcaption><span>08 · 帷幕幻境（昼）</span><span>＋</span></figcaption></figure>
+            <figure class="shot"><button type="button" data-zoom="assets/siren/curtain-dark.webp"><img src="assets/siren/curtain-dark.webp" loading="lazy" alt="暗色帷幕长廊"></button><figcaption><span>09 · 帷幕幻境（夜）</span><span>＋</span></figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ====================================================================
+         CASE 03 · 哲学科普自媒体 × 自研 AI 视频 Skill
+         ==================================================================== -->
+    <article id="content-skill" class="case reveal" data-cat="growth ai story">
+      <div class="case-top">
+        <div>
+          <div class="kicker">CASE 03 · 2026.09 – 至今 · 抖音 / 小红书 / 公众号 &amp; 开源 Skill</div>
+          <h2>哲学博弈自媒体 × 开源手绘视频 Skill（<code>jax-handdraw-video</code>）</h2>
+          <div class="case-tags">
+            <span>20+ 期深度内容</span>
+            <span>逐笔白板动画</span>
+            <span>旁白秒数预算对齐</span>
+            <span>GitHub 开源</span>
+          </div>
+        </div>
+        <a class="btn btn-primary" data-magnetic="0.22" href="https://github.com/liujiaxin2006/jax-handdraw-video" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+      </div>
+
+      <div class="case-kpis">
+        <div data-spotlight><b>20+ 期</b><span>跨平台持续迭代</span></div>
+        <div data-spotlight><b>1.3w+</b><span>抖音《奥卡姆的剃刀》播放</span></div>
+        <div data-spotlight><b>&gt;30%</b><span>小红书单篇赞藏率</span></div>
+        <div data-spotlight><b>开源 Skill</b><span>jax-handdraw-video</span></div>
+      </div>
+
+      <div class="case-body">
+        <div class="cblock" data-spotlight>
+          <h3>01 / 高互动母题验证</h3>
+          <p>追踪各期完播与收藏比，定位出「能解释现实决策的博弈与思维模型」互动最高，复用结构后抖音多条破万，小红书单篇 400+ 浏览即获 130+ 赞藏。</p>
+        </div>
+
+        <div class="cblock" data-spotlight>
+          <h3>02 / 开源 <code>jax-handdraw-video</code> 工程化设计</h3>
+          <p>把主题、口播稿或录音做成<b>逐笔绘制的手绘讲解与白板动画</b>：先锁定旁白实测秒数计算绘制预算（留出停笔阅读时间），再解耦旁白、笔声、转场与配乐音轨，支持单独导出手绘分镜、成片渲染及保留原件的增量返修。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ====================================================================
+         CASE 04 · 小米汽车一线用户洞察与场景转化
+         ==================================================================== -->
+    <article id="xiaomi" class="case reveal" data-cat="growth research story">
+      <div class="case-top">
+        <div>
+          <div class="kicker">CASE 04 · 2026.08 – 2026.10 · 小米汽车零售体验顾问助理</div>
+          <h2>一线用户洞察：1,500+ 组潜客沟通与场景化演示迭代</h2>
+          <div class="case-tags">
+            <span>高客单价需求分层</span>
+            <span>竞品顾虑拆解</span>
+            <span>语音场景 Demo</span>
+            <span>2 场商圈外展</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-body">
+        <div class="cblock" data-spotlight>
+          <h3>01 / 用户分层与车机卡点归纳</h3>
+          <p>两月累计接待超 1,500 组到店及外展潜客，按预算、家庭通勤场景与竞品对比顾虑建立台账，定期归纳试乘中的车机高频疑问并反哺门店优化讲解话术。</p>
+        </div>
+
+        <div class="cblock" data-spotlight>
+          <h3>02 / 用「体感演示」替代参数说教</h3>
+          <p>针对燃油车车主不习惯纯触控大屏的抗拒心理，现场用小爱同学连续语音指令控制座椅、车窗、空调与后视镜，30 秒内直观化解盲操安全顾虑。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ====================================================================
+         CASE 05 · AnyToPNG & 减脂工作台
+         ==================================================================== -->
+    <article id="anytopng" class="case reveal" data-cat="growth ai" style="border-bottom:0;">
+      <div class="case-top">
+        <div>
+          <div class="kicker">CASE 05 · 2026.11 – 至今 · 出海 SEO 与小工具矩阵</div>
+          <h2>AnyToPNG 出海格式转换站 &amp; 本地减脂工作台</h2>
+          <div class="case-tags">
+            <span>搜索意图着陆页</span>
+            <span>Google Search Console</span>
+            <span>纯前端本地工具</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-ghost" href="https://anytopng.pages.dev/" target="_blank" rel="noopener">AnyToPNG ↗</a>
+          <a class="btn btn-ghost" href="https://github.com/liujiaxin2006/jianzhi-workbench" target="_blank" rel="noopener">减脂工作台 ↗</a>
+        </div>
+      </div>
+
+      <div class="case-body">
+        <div class="cblock" data-spotlight>
+          <h3>01 / 从具体摩擦切入快速上线</h3>
+          <p>围绕 iPhone <code>HEIC</code> 上传受阻与健身食品包装「千焦/大卡换算」两个真实痛点，借助 AI 快速上线多格式隐私转换矩阵站与本地饮食记录台。</p>
+        </div>
+
+        <div class="cblock reflect">
+          <h3>02 / 早期搜索数据诊断</h3>
+          <p>上线首周 GSC 仅录得个位数展示点击，复盘原因在于 <code>heic to png</code> 属全球高竞争大词、新域名无外链权重。下一步将下沉至具体报错长尾词并配合 Reddit / 工具导航站做外链冷启动。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Bottom CTA -->
+    <div class="bottom-cta">
+      <div class="cta-strip">
+        <div>
+          <div class="kicker" style="margin-bottom:4px;">LET'S TALK</div>
+          <h2>欢迎发我一道贵团队真实的业务小考题。</h2>
+          <p>可即刻到岗 · 每周 5 天 · 成都线下 / 全国远程</p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" data-magnetic="0.24" data-open-contact>打开联系名片</button>
+          <a class="btn btn-ghost" href="index.html" data-transition>← 返回山路主页</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <span>© 2026 刘佳鑫 · Jax — Play positive-sum games.</span>
+    <div style="display:flex;gap:18px;">
+      <a href="index.html" data-transition>个人主页</a>
+      <button type="button" style="color:var(--accent);font:600 12px var(--mono);" data-open-contact>1065433314@qq.com</button>
+    </div>
+  </footer>
+
+  <!-- Instant Contact Modal -->
+  <dialog id="contact-modal" class="contact-modal" aria-labelledby="cmodal-title">
+    <div class="cmodal-inner">
+      <button type="button" class="cmodal-close" aria-label="关闭联系卡片">×</button>
+      <div class="role-line" style="margin-bottom:6px;">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>可即刻到岗 · 每周 5 天 · 成都线下 / 全国远程</span>
+      </div>
+      <h3 id="cmodal-title">联系刘佳鑫 · Jax</h3>
+      <p class="c-sub">AI 产品运营 / GTM 实习（2028 届）· 收到邮件通常数小时内回复。</p>
+
+      <div class="email-box">
+        <code>1065433314@qq.com</code>
+        <button type="button" class="state-btn" data-copy="1065433314@qq.com">复制邮箱</button>
+      </div>
+
+      <div class="cmodal-grid">
+        <a class="btn btn-primary" href="mailto:1065433314@qq.com?subject=%E4%BB%8E%E4%BD%9C%E5%93%81%E9%9B%86%E8%81%94%E7%B3%BB%EF%BC%9A%E8%81%8A%E8%81%8A%20AI%20%E4%BA%A7%E5%93%81%E4%B8%8E%E5%A2%9E%E9%95%BF%E5%AE%9E%E4%B9%A0">直接发邮件 ↗</a>
+        <a class="btn btn-ghost" href="assets/liujiaxin-resume.pdf" target="_blank" rel="noopener">查看 / 下载简历 PDF ↗</a>
+      </div>
+
+      <form class="abm-box abm-form" novalidate>
+        <label for="modal-abm-w">🎯 生成定向投递专属链接（?for=团队名）</label>
+        <div class="abm-row">
+          <input id="modal-abm-w" type="text" maxlength="24" placeholder="输入目标团队名，如 MiniMax / 月之暗面">
+          <button type="submit" class="state-btn">生成并复制</button>
+        </div>
+        <p class="abm-err" hidden>请先输入目标公司或团队名称</p>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Image Lightbox -->
+  <dialog class="lightbox" aria-label="作品大图预览">
+    <button type="button" class="lb-close" aria-label="关闭大图">关闭 ×</button>
+    <figure>
+      <img src="" alt="">
+      <figcaption></figcaption>
+    </figure>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/terrain.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
